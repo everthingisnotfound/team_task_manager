@@ -1,0 +1,32 @@
+{
+  "name": "team-task-manager-full-stack",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Professional full-stack team task manager with React, Express, PostgreSQL, authentication, RBAC, projects, tasks, and Railway deployment.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "db:migrate": "npm run migrate --workspace server",
+    "db:seed": "npm run seed --workspace server"
+  },
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "keywords": [
+    "react",
+    "express",
+    "postgresql",
+    "railway",
+    "task-manager"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
